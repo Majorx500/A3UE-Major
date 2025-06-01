@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3-Antistasi-Plus">
+    <Package name="A3-Antistasi-Plus-Mission">
+            <Container name="buyvehdialog">
+                <Key ID="STR_commander_menu_fob_title">
+                    <Original>FOB</Original>
+                    <English>FOB</English>
+                    <Russian>FOB</Russian>
+                    <German>FOB</German>
+                    <Korean>FOB</Korean>
+                    <French>FOB</French>
+                </Key>
+            </Container>
+    </Package>
+</Project>
