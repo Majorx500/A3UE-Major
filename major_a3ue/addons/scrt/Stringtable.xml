@@ -3,12 +3,40 @@
     <Package name="A3-Antistasi-Plus-Mission">
             <Container name="buyvehdialog">
                 <Key ID="STR_commander_menu_fob_title">
+                    <Original>Forward Operating Base</Original>
+                    <English>Forward Operating Base</English>
+                    <Russian>Forward Operating Base</Russian>
+                    <German>Forward Operating Base</German>
+                    <Korean>Forward Operating Base</Korean>
+                    <French>Forward Operating Base</French>
+                </Key>
+            </Container>
+            <Container name="markers">
+                <Key ID="STR_marker_fob">
                     <Original>FOB</Original>
                     <English>FOB</English>
                     <Russian>FOB</Russian>
                     <German>FOB</German>
                     <Korean>FOB</Korean>
                     <French>FOB</French>
+                </Key>
+            </Container>
+            <Container name="scrt_outpost">
+                <Key ID="STR_fob_deploy_header">
+                    <Original>FOB deploy</Original>
+                    <English>FOB deploy</English>
+                    <Russian>FOB deploy</Russian>
+                    <German>FOB deploy</German>
+                    <Korean>FOB deploy</Korean>
+                    <French>FOB deploy</French>
+                </Key>
+                <Key ID="STR_fob_deploy_desc">
+                    <Original>We are sending a team to establish a FOB. Use HC to send the team to their destination. Do this before %1</Original>
+                    <English>We are sending a team to establish a FOB. Use HC to send the team to their destination. Do this before %1</English>
+                    <Russian>We are sending a team to establish a FOB. Use HC to send the team to their destination. Do this before %1</Russian>
+                    <German>We are sending a team to establish a FOB. Use HC to send the team to their destination. Do this before %1</German>
+                    <Korean>We are sending a team to establish a FOB. Use HC to send the team to their destination. Do this before %1</Korean>
+                    <French>We are sending a team to establish a FOB. Use HC to send the team to their destination. Do this before %1</French>
                 </Key>
             </Container>
     </Package>

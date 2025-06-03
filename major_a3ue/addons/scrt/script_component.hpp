@@ -1,2 +1,2 @@
 #define COMPONENT scrt
-#include "\x\A3A\addons\core\Includes\script_mod.hpp"
+#include "\x\major_a3ue\addons\core\Includes\script_mod.hpp"
