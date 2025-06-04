@@ -108,7 +108,7 @@ if (_base == traderMarker && {isTraderQuestAssigned || !isTraderQuestCompleted})
 };
 
 private _rebelMarkers = if (!isNil "traderMarker") then {["Synd_HQ", traderMarker]} else {["Synd_HQ"]};
-private _isValidTargetLocation = (_base in (_rebelMarkers + airportsX + milbases));
+private _isValidTargetLocation = (_base in (_rebelMarkers + airportsX + milbases + fobsFIA));
 
 if (_checkForPlayer && limitedFT == 1 && !_isValidTargetLocation) exitWith {
 	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_limited"] call SCRT_fnc_misc_deniedHint;
@@ -116,7 +116,7 @@ if (_checkForPlayer && limitedFT == 1 && !_isValidTargetLocation) exitWith {
 
 private _withinBoundaries = true;
 if (limitedFT == 2) then {
-	private _rebelLocations = (_rebelMarkers + airportsX + milbases + Fobs) select { sidesX getVariable _x == teamPlayer };
+	private _rebelLocations = (_rebelMarkers + airportsX + milbases + fobsFIA) select { sidesX getVariable _x == teamPlayer };
 	private _nearestPosition = [_rebelLocations, player] call BIS_Fnc_nearestPosition;
 	private _distanceToNearest = player distance getMarkerPos _nearestPosition;
 	_withinBoundaries = _distanceToNearest < 50;	

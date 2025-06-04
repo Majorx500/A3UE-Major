@@ -34,11 +34,11 @@ _props pushBack _tent;
 waitUntil {
 	sleep 1; 
 	((spawner getVariable _markerX == 2)) or 
-	({alive _x} count units _groupX == 0) or (!(_markerX in Fobs))
+	({alive _x} count units _groupX == 0) or (!(_markerX in fobsFIA))
 };
 
 if ({alive _x} count units _groupX == 0) then {
-	Fobs = Fobs - [_markerX]; publicVariable "Fobs";
+	fobsFIA = fobsFIA - [_markerX]; publicVariable "fobsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
 	_nul = [5,-5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
@@ -46,7 +46,7 @@ if ({alive _x} count units _groupX == 0) then {
 	["TaskFailed", ["", (localize "STR_notifiers_watchpost_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };
 
-waitUntil {sleep 1; (spawner getVariable _markerX == 2) or (!(_markerX in Fobs))};
+waitUntil {sleep 1; (spawner getVariable _markerX == 2) or (!(_markerX in fobsFIA))};
 
 { 
     deleteVehicle _x 
@@ -57,4 +57,4 @@ deleteGroup _groupX;
 	deleteVehicle _x;
 } forEach _props;
 
-["locationSpawned", [_markerX, "RebelFOB", false]] call EFUNC(Events,triggerEvent);
+["locationSpawned", [_markerX, "RebelFob", false]] call EFUNC(Events,triggerEvent);

@@ -66,8 +66,8 @@ switch (true) do {
 			waitUntil {!(isPlayer leader _groupX)};
 			sleep 5;
 		};
-		Fobs pushBack _marker; 
-		publicVariable "Fobs";
+		fobsFIA pushBack _marker; 
+		publicVariable "fobsFIA";
 		sidesX setVariable [_marker,teamPlayer,true];
 		markersX pushBack _marker;
 		publicVariable "markersX";
@@ -85,6 +85,8 @@ switch (true) do {
 		deleteMarker _marker;
 	};
 };
+
+diag_log fobsFIA;
 
 [_taskId, "outpostTask", 0] spawn A3A_fnc_taskDelete;
 cancelEstabTask = nil;
