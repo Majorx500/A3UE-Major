@@ -22,7 +22,7 @@ private _hasContact = "enoch" in A3A_enabledDLC;
 ["vehiclesAT", ["CUP_I_Hilux_SPG9_NAPA"]] call _fnc_saveToTemplate;
 ["vehiclesAA", []] call _fnc_saveToTemplate;
 
-["vehiclesBoat", []] call _fnc_saveToTemplate;
+["vehiclesBoat", ["I_G_Boat_Transport_01_F"]] call _fnc_saveToTemplate;
 
 ["vehiclesPlane", ["CUP_I_CESSNA_T41_UNARMED_RACS"]] call _fnc_saveToTemplate;
 ["vehiclesMedical", ["I_E_Truck_02_Medical_F"]] call _fnc_saveToTemplate;
@@ -30,7 +30,7 @@ private _hasContact = "enoch" in A3A_enabledDLC;
 ["vehiclesCivCar", ["C_Offroad_01_F","CUP_C_TT650_CIV"]] call _fnc_saveToTemplate;
 ["vehiclesCivTruck", ["CUP_C_Ural_Civ_02"]] call _fnc_saveToTemplate;
 ["vehiclesCivHeli", ["CUP_C_412"]] call _fnc_saveToTemplate;
-["vehiclesCivBoat", []] call _fnc_saveToTemplate;
+["vehiclesCivBoat", ["C_Scooter_Transport_01_F","C_Boat_Civil_01_F"]] call _fnc_saveToTemplate;
 ["vehiclesCivPlane", ["CUP_C_CESSNA_CIV"]] call _fnc_saveToTemplate;
 
 ["staticMGs", ["CUP_B_l111A1_BAF_WDL"]] call _fnc_saveToTemplate;
@@ -67,25 +67,30 @@ private _hasContact = "enoch" in A3A_enabledDLC;
 ///////////////////////////
 
 private _initialRebelEquipment = [
-    "CUP_srifle_Mosin_Nagant", ["CUP_optic_PEM",5], "CUP_sgun_CZ584", "CUP_hgun_FlareGun", "CUP_hgun_TaurusTracker455",  //weapons, optics
-    "CUP_5Rnd_762x54_Mosin_M" ,"CUP_1Rnd_12Gauge_Pellets_No0_Buck", ["CUP_FlareWhite_265_M", 20], "CUP_6Rnd_45ACP_M",  //ammo
-    "tsp_meleeWeapon_training", "tsp_meleeWeapon_kitchen", "tsp_meleeWeapon_splittingexe", //melee
+    "CUP_srifle_LeeEnfield", ["CUP_optic_no23mk2",5], "CUP_sgun_CZ584", "CUP_hgun_FlareGun", "CUP_hgun_TaurusTracker455",  //weapons, optics
+    ["CUP_launch_RPG18",5],
+    "CUP_10x_303_M" ,"CUP_1Rnd_12Gauge_Pellets_No3_Buck","CUP_1Rnd_12Gauge_Pellets_No00_Buck",  ["CUP_FlareWhite_265_M", 20], "CUP_6Rnd_45ACP_M",  //ammo
+     //melee
     "CUP_V_I_Guerilla_Jacket", "V_BandolierB_wdl", "CUP_V_I_Carrier_Belt",  //vests
-    "B_FieldPack_green_F", ["CUP_B_HikingPack_Civ",5],  //Backpacks
+     ["CUP_B_HikingPack_Civ",5],  //Backpacks
     ["CUP_IED_V3_M", 10], ["CUP_IED_V2_M", 3],  //explosives
     "CUP_HandGrenade_RGD5", "SmokeShell","SmokeShellRed", "SmokeShellGreen", "SmokeShellBlue", //grenades
-    "tsp_lockpick"//misc
+    "Binocular"//misc
 ];
 
 if (A3A_hasTFAR) then {_initialRebelEquipment append ["tf_microdagr","tf_anprc154"]};
 if (A3A_hasTFAR && startWithLongRangeRadio) then {_initialRebelEquipment append ["tf_anprc155","tf_anprc155_coyote"]};
 if (A3A_hasTFARBeta) then {_initialRebelEquipment append ["TFAR_microdagr","TFAR_anprc154"]};
 if (A3A_hasTFARBeta && startWithLongRangeRadio) then {_initialRebelEquipment append ["TFAR_anprc155","TFAR_anprc155_coyote"]};
-if (A3A_hasKAT) then {_initialRebelEquipment append ["kat_suction"]};
+if ("tsp_melee" call A3U_fnc_hasAddon) then {_initialRebelEquipment append ["tsp_meleeWeapon_training", "tsp_meleeWeapon_kitchen", "tsp_meleeWeapon_splittingexe"]};
+if ("kat_main" call A3U_fnc_hasAddon) then {_initialRebelEquipment append ["kat_suction"]};
+if ("VSM_Fast_config" call A3U_fnc_hasAddon) then {_initialRebelEquipment append ["VSM_MulticamTropic_BDU_od_pants_Camo","Black_Backpack_Compact","VSM_MulticamTropic_Backpack_Compact", "VSM_MulticamTropic_BDU_Camo","AOR_2_Grey_Crye_Camo", "VSM_M81_Crye_od_shirt_Camo","VSM_M81_Crye_grey_pants_Camo","Black_Black_Camo","MLO_MulticamWoodland_Crye_Black_Pants_Camo","MLO_MulticamWoodland_Crye_Grey_Shirt_Camo","MLO_MulticamWoodland_Crye_Tan_Pants_Camo","VSM_OGA_Crye_grey_od_pants_Camo","MLO_Scorpion_Crye_Black_Shirt_Camo","VSM_Scorpion_Crye_od_pants_Camo","VSM_Scorpion_Crye_Camo","VSM_Scorpion_Crye_SS_Camo","VSM_Scorpion_Crye_tan_shirt_Camo","VSM_Multicam_casual_Camo","VSM_OGA_OD_casual_Camo","VSM_M81_od_pants_Camo_SS","MLO_MulticamWoodland_Black_Pants_Camo","MLO_MulticamWoodland_Black_Shirt_Camo","MLO_MulticamWoodland_OD_Pants_Camo","MLO_MulticamWoodland_OD_Shirt_Camo","MLO_MulticamWoodland_Tan_Pants_Camo","MLO_MulticamWoodland_Tan_Shirt_Camo","MLO_MulticamWoodland_Camo"]};
 _initialRebelEquipment append ["Chemlight_blue","Chemlight_green","Chemlight_red","Chemlight_yellow"];
 ["initialRebelEquipment", _initialRebelEquipment] call _fnc_saveToTemplate;
 
 private _rebUniforms = ["CUP_I_B_PARA_Unit_4", "CUP_I_B_PARA_Unit_8", "CUP_U_I_GUE_WorkU_01", "CUP_U_I_GUE_WorkU_02", "CUP_U_I_GUE_Anorak_03"];          //Uniforms given to Normal Rebels
+
+if ("VSM_Fast_config" call A3U_fnc_hasAddon) then {_rebUniforms append["Black_Crye_SS_Camo","MLO_Black_OD_Pants_ACU_SS_Camo", "MLO_MulticamWoodland_Crye_Black_Pants_Camo", "MLO_MulticamWoodland_Crye_OD_Shirt_Camo", "MLO_OGA_OD_Crye_OD_Black_Pants_Camo"]};
 
 private _dlcUniforms = [];          //Uniforms given if DLCs are enabled, only given to the Arsenal not Rebels
 

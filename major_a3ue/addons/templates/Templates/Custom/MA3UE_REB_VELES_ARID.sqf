@@ -67,21 +67,23 @@ private _hasContact = "enoch" in A3A_enabledDLC;
 ///////////////////////////
 
 private _initialRebelEquipment = [
-    "CUP_srifle_Mosin_Nagant", ["CUP_optic_PEM",5], "CUP_sgun_CZ584", "CUP_hgun_FlareGun", "CUP_hgun_TaurusTracker455",  //weapons, optics
-    "CUP_5Rnd_762x54_Mosin_M" ,"CUP_1Rnd_12Gauge_Pellets_No0_Buck", ["CUP_FlareWhite_265_M", 20], "CUP_6Rnd_45ACP_M",  //ammo
-    "tsp_meleeWeapon_training", "tsp_meleeWeapon_kitchen", "tsp_meleeWeapon_splittingexe", //melee
-    "CUP_V_OI_TKI_Jacket1_01","	CUP_V_OI_TKI_Jacket2_01" ,"V_BandolierB_wdl", "CUP_V_I_Carrier_Belt",  //vests
-    "B_FieldPack_khk", ["CUP_B_HikingPack_Civ",5],  //Backpacks
+    "CUP_srifle_LeeEnfield", ["CUP_optic_no23mk2",5], "CUP_sgun_CZ584", "CUP_hgun_FlareGun", "CUP_hgun_TaurusTracker455",  //weapons, optics
+    ["CUP_launch_RPG18",5],
+    "CUP_10x_303_M" ,"CUP_1Rnd_12Gauge_Pellets_No3_Buck","CUP_1Rnd_12Gauge_Pellets_No00_Buck",  ["CUP_FlareWhite_265_M", 20], "CUP_6Rnd_45ACP_M",  //ammo
+    "CUP_V_I_Guerilla_Jacket", "V_BandolierB_wdl", "CUP_V_I_Carrier_Belt",  //vests
+     ["CUP_B_HikingPack_Civ",5],  //Backpacks
     ["CUP_IED_V3_M", 10], ["CUP_IED_V2_M", 3],  //explosives
     "CUP_HandGrenade_RGD5", "SmokeShell","SmokeShellRed", "SmokeShellGreen", "SmokeShellBlue", //grenades
-    "tsp_lockpick"//misc
+    "Binocular"//misc
 ];
+
 
 if (A3A_hasTFAR) then {_initialRebelEquipment append ["tf_microdagr","tf_anprc154"]};
 if (A3A_hasTFAR && startWithLongRangeRadio) then {_initialRebelEquipment append ["tf_anprc155","tf_anprc155_coyote"]};
 if (A3A_hasTFARBeta) then {_initialRebelEquipment append ["TFAR_microdagr","TFAR_anprc154"]};
 if (A3A_hasTFARBeta && startWithLongRangeRadio) then {_initialRebelEquipment append ["TFAR_anprc155","TFAR_anprc155_coyote"]};
-if (A3A_hasKAT) then {_initialRebelEquipment append ["kat_suction"]};
+if ("tsp_melee" call A3U_fnc_hasAddon) then {_initialRebelEquipment append ["tsp_meleeWeapon_training", "tsp_meleeWeapon_kitchen", "tsp_meleeWeapon_splittingexe"]};
+if ("kat_main" call A3U_fnc_hasAddon) then {_initialRebelEquipment append ["kat_suction"]};
 _initialRebelEquipment append ["Chemlight_blue","Chemlight_green","Chemlight_red","Chemlight_yellow"];
 ["initialRebelEquipment", _initialRebelEquipment] call _fnc_saveToTemplate;
 
