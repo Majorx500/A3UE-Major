@@ -35,7 +35,7 @@ private _hasContact = "enoch" in A3A_enabledDLC;
 
 ["staticMGs", ["CUP_B_l111A1_BAF_WDL"]] call _fnc_saveToTemplate;
 ["staticAT", ["CUP_B_SPG9_CDF"]] call _fnc_saveToTemplate;
-["staticAA", []] call _fnc_saveToTemplate;
+["staticAA", ["CUP_O_ZU23_RU"]] call _fnc_saveToTemplate;
 ["staticMortars", ["CUP_B_L16A2_BAF_DDPM"]] call _fnc_saveToTemplate;
 ["staticMortarMagHE", "8Rnd_82mm_Mo_shells"] call _fnc_saveToTemplate;
 ["staticMortarMagSmoke", "8Rnd_82mm_Mo_Smoke_white"] call _fnc_saveToTemplate;

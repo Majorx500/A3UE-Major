@@ -10,17 +10,17 @@
 #define REQUIRED_VERSION 2.06
 
 #ifdef COMPONENT_BEAUTIFIED
-    #define COMPONENT_NAME QUOTE(PREFIX - COMPONENT_BEAUTIFIED)
+#define COMPONENT_NAME QUOTE(PREFIX - COMPONENT_BEAUTIFIED)
 #else
-    #define COMPONENT_NAME QUOTE(PREFIX - COMPONENT)
+#define COMPONENT_NAME QUOTE(PREFIX - COMPONENT)
 #endif
 
 #ifndef AUTHOR
-    #define AUTHOR "Antistasi Dev Team"
+#define AUTHOR "Antistasi Dev Team"
 #endif
 #ifndef AUTHORS
 // sepperate authors with a comma
-    #define AUTHORS "Antistasi Dev Team"
+#define AUTHORS "Antistasi Dev Team"
 #endif
 
 #include "script_macros.hpp"
